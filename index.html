@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Обмен Книг</title>
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="pics\logo.png" alt="Логотип" height="57">
+    </div>
+    <nav>
+      <a href="#about">О НАС</a>
+      <a href="#workflow">ПРИНЦИП РАБОТЫ</a>
+      <a href="#reviews">ОТЗЫВЫ</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <img src="pics\books3.png" alt="Books stack">
+    <h1>БЕРИ<br>ЧИТАЙ<br>ПЕРЕДАЙ</h1>
+  </section>
+
+<section class="intro">
+  <p><b>BOOKSWAP</b> – это платформа для бесплатного обмена книгами</p>
+</section>
+
+<section class="eco">
+  <p>Экологично и просто</p>
+  <div class="image">
+    <img src="pics\leaf3.png" alt="Картинка">
+  </div>
+</section>
+
+<section class="about" id="about">
+  <h2>О НАС</h2>
+  <p id="typing-text" data-text="Мы создали систему, где книги могут обрести вторую жизнь, переходя от читателя к читателю :)"></p>
+</section>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const target = document.getElementById("typing-text");
+    const text = target.getAttribute("data-text");
+    let index = 0;
+
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          typeWriter();
+          obs.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.6
+    });
+
+    observer.observe(target);
+
+    function typeWriter() {
+      if (index < text.length) {
+        target.textContent += text.charAt(index);
+        index++;
+        setTimeout(typeWriter, 33); 
+      } 
+    }
+  });
+</script>
+
+<section class="workflow" id="workflow">
+  <h2>КАК РАБОТАЕТ BOOKSWAP</h2>
+  <div class="grid">
+    <div class="text-box" id="t1" style="grid-column: 1; pointer-events: all; opacity: 1;">
+      <img src="pics\box1.png" alt="Картинка">
+      <p>у вас есть<br> ненужная книга?</p>
+    </div>
+    <div class="text-box-right" id="a1" style="align-self: flex-end;">
+      <img src="pics\arrow.png" alt="Картинка">
+    </div>
+    <div class="text-box" id="t2" style="grid-column: 2;">
+      <img src="pics\box1.png" alt="Картинка">
+      <p>вам нужна<br> какая-то книга?</p>
+    </div>
+    <div class="text-box-left" id="a2" style="justify-content: right;">
+      <p>да</p>
+      <img src="pics\arrow.png" alt="Картинка" style="transform: rotate(115deg);">
+    </div>
+    <div class="text-box-right" id="a3" style="justify-content: center;">
+      <img src="pics\arrow.png" alt="Картинка" style="transform: rotate(60deg);">
+      <p>нет</p>
+    </div>
+    <div class="text-box" id="t3" style="grid-column: 1;">
+      <img src="pics\box1.png" alt="Картинка">
+      <p>найдите нужную книгу<br> и напишите владельцу</p>
+    </div>
+    <div class="text-box" id="t4" style="grid-column: 2;">
+      <img src="pics\box1.png" alt="Картинка">
+      <p>создайте объявление<br> и ждите отклика</p>
+    </div>
+    <div class="text-box-left" id="a4" style="justify-content: center;">
+      <img src="pics\arrow.png" alt="Картинка" style="transform: rotate(60deg);">
+    </div>
+    <div class="text-box-right" id="a5" style="justify-content: center;">
+      <img src="pics\arrow.png" alt="Картинка" style="transform: rotate(60deg);">
+    </div>
+  </div>
+  <div class="text-box" id="t5" style="min-width: 100%;">
+    <img src="pics\box2.png" alt="Картинка">
+    <p>вы сможете просто отдать/забрать книгу <br> или обменять одну книгу на другую</p>
+  </div>
+</section>
+
+<section class="cta">
+  <div>
+    <p id="vopros">Пора освободить полку?<br>Давайте начнём!</p>
+    <button onclick="document.querySelector('footer').scrollIntoView({ behavior: 'smooth' })">
+      ПРИСТУПИТЬ К ОБМЕНУ
+    </button>
+  </div>
+</section>
+
+<script>
+  const target = document.getElementById("vopros");
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("animate");
+        obs.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.6
+  });
+
+  observer.observe(target);
+</script>
+
+<section class="reviews" id="reviews">
+  <h2>ОТЗЫВЫ ПОЛЬЗОВАТЕЛЕЙ</h2>
+  <div class="reviews-container">
+    <div class="reviews-list">
+      <div class="review-box">Обменял 10 книг за месяц – полка свободна, душа рада!</div>
+      <div class="zero" style="height: 16px;"></div>
+      <div class="review-box">Отдала детские книги – теперь они радуют других детей.</div>
+      <div class="zero" style="height: 16px;"></div>
+      <div class="review-box">Самый лучший сервис для обмена книг! Рекомендую всем!🤩</div>
+      <div class="zero" style="height: 16px;"></div>
+      <div class="review-box">Лучший способ читать больше и тратить меньше!</div>
+      <div class="zero" style="height: 16px;"></div>
+      <div class="review-box">Обменял 10 книг за месяц – полка свободна, душа рада!</div>
+      <div class="zero" style="height: 16px;"></div>
+      <div class="review-box">Очень полезное приложение, особенно для экологии</div>
+      <div class="zero" style="height: 16px;"></div>
+      <div class="review-box">Муж ревнует меня к BookSwap больше, чем к любовнику 😅</div>
+      <div class="zero" style="height: 16px;"></div>
+      <div class="zero" style="height: 16px;"></div>
+      <div class="review-box">Сервис просто находка! Как я жила без него раньше?</div>
+      <div class="zero" style="height: 16px;"></div>
+      <div class="review-box">Отдала детские книги – теперь они радуют других детей❤️</div>
+      <div class="zero" style="height: 16px;"></div>
+      <div class="review-box">Мне понравилось то, что здесь можно найти всё: от классики до комиксов🐇🌈</div>
+      <div class="zero" style="height: 16px;"></div>
+      <div class="review-box">Больше не трачу деньги на книги, подсел на Bookswap</div>
+      <div class="zero" style="height: 16px;"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-content">
+    <div class="contact-form">
+      <h3 style="text-transform: uppercase; font-weight: bold;">РЕГИСТРАЦИЯ</h3>
+      <form id="contactForm">
+        <div class="form-group">
+          <input type="text" id="name" name="name" placeholder="Ваше имя" required minlength="2">
+          <span class="error-message" id="nameError"></span>
+        </div>
+        
+        <div class="form-group">
+          <input type="email" id="email" name="email" placeholder="Email" required>
+          <span class="error-message" id="emailError"></span>
+        </div>
+        
+        <div class="form-group">
+          <input type="tel" id="phone" name="phone" placeholder="Телефон" required pattern="[0-9+\-\s()]{10,}">
+          <span class="error-message" id="phoneError"></span>
+        </div>
+        
+        <button type="submit" class="submit-btn">Зарегистрироваться</button>
+        <div id="formStatus" class="form-status"></div>
+      </form>
+    </div>
+    
+    <div class="footer-info">
+      <span>+788005553535</span>
+      <span>bookwitch@mail.ru</span>
+      <span>miochenikrutie.ru</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const btn = document.getElementById('t1');
+  const content0 = document.getElementById('t2');
+  const content1 = document.getElementById('a1');
+
+  btn.addEventListener('click', () => {
+    if (!content0.classList.contains('active')) {
+      content0.classList.add('active');
+    }
+    if (!content1.classList.contains('active')) {
+      content1.classList.add('active');
+    }
+  });
+
+  const btn1 = document.getElementById('t2');
+  const content2 = document.getElementById('a2');
+  const content3 = document.getElementById('a3');
+
+  btn1.addEventListener('click', () => {
+    if (!content2.classList.contains('active')) {
+      content2.classList.add('active');
+    }
+    if (!content3.classList.contains('active')) {
+      content3.classList.add('active');
+    }
+  });
+
+  const btn2 = document.getElementById('a2');
+  const content4 = document.getElementById('t3');
+
+  btn2.addEventListener('click', () => {
+    if (!content4.classList.contains('active')) {
+      content4.classList.add('active');
+    }
+  });
+
+  const btn3 = document.getElementById('a3');
+  const content5 = document.getElementById('t4');
+
+  btn3.addEventListener('click', () => {
+    if (!content5.classList.contains('active')) {
+      content5.classList.add('active');
+    }
+  });
+
+  const btn4 = document.getElementById('t3');
+  const content6 = document.getElementById('a4');
+  const content7 = document.getElementById('t5');
+
+  btn4.addEventListener('click', () => {
+    if (!content6.classList.contains('active')) {
+      content6.classList.add('active');
+    }
+    if (!content7.classList.contains('active')) {
+      content7.classList.add('active');
+    }
+  });
+
+  const btn5 = document.getElementById('t4');
+  const content8 = document.getElementById('a5');
+
+  btn5.addEventListener('click', () => {
+    if (!content8.classList.contains('active')) {
+      content8.classList.add('active');
+    }
+    if (!content7.classList.contains('active')) {
+      content7.classList.add('active');
+    }
+  });
+
+  const form = document.getElementById('contactForm');
+  const formStatus = document.getElementById('formStatus');
+
+  // Telegram Bot Configuration
+  const TELEGRAM_BOT_TOKEN = '7898134401:AAESdZZZcEpDLCy0jFYlgyoNjQhL3u7-54k'; 
+  const TELEGRAM_CHAT_ID = '939092115';
+
+  function validateName(name) {
+    return name.length >= 2;
+  }
+
+  function validateEmail(email) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  }
+
+  function validatePhone(phone) {
+    const phoneRegex = /^[0-9+\-\s()]{10,}$/;
+    return phoneRegex.test(phone);
+  }
+
+  // Show error message
+  function showError(fieldId, message) {
+    const errorElement = document.getElementById(fieldId + 'Error');
+    errorElement.textContent = message;
+    errorElement.style.display = 'block';
+  }
+
+  // Clear error message
+  function clearError(fieldId) {
+    const errorElement = document.getElementById(fieldId + 'Error');
+    errorElement.textContent = '';
+    errorElement.style.display = 'none';
+  }
+
+  // Real-time validation
+  document.getElementById('name').addEventListener('blur', function() {
+    if (!validateName(this.value)) {
+      showError('name', 'Имя должно содержать минимум 2 символа');
+    } else {
+      clearError('name');
+    }
+  });
+
+  document.getElementById('email').addEventListener('blur', function() {
+    if (!validateEmail(this.value)) {
+      showError('email', 'Введите корректный email адрес');
+    } else {
+      clearError('email');
+    }
+  });
+
+  document.getElementById('phone').addEventListener('blur', function() {
+    if (!validatePhone(this.value)) {
+      showError('phone', 'Введите корректный номер телефона');
+    } else {
+      clearError('phone');
+    }
+  });
+
+  // Form submission
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    // Get form values
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    
+    // Validate all fields
+    let isValid = true;
+    
+    if (!validateName(name)) {
+      showError('name', 'Имя должно содержать минимум 2 символа');
+      isValid = false;
+    }
+    
+    if (!validateEmail(email)) {
+      showError('email', 'Введите корректный email адрес');
+      isValid = false;
+    }
+    
+    if (!validatePhone(phone)) {
+      showError('phone', 'Введите корректный номер телефона');
+      isValid = false;
+    }
+    
+    if (!isValid) {
+      return;
+    }
+    
+    const telegramMessage = `🔔 Новая регистрация на BOOKSWAP
+
+👤 Имя: ${name}
+📧 Email: ${email}
+📱 Телефон: ${phone}`;
+    
+    // Show loading status
+    formStatus.textContent = 'Отправка...';
+    formStatus.className = 'form-status loading';
+    
+    try {
+      const response = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          chat_id: TELEGRAM_CHAT_ID,
+          text: telegramMessage
+        })
+      });
+      
+      const data = await response.json();
+      
+      console.log('[v0] Telegram API response:', data);
+      
+      if (data.ok) {
+        // Success
+        formStatus.textContent = '✓ Регистрация успешна!';
+        formStatus.className = 'form-status success';
+        form.reset();
+        
+        // Clear all error messages
+        clearError('name');
+        clearError('email');
+        clearError('phone');
+        
+        // Clear status after 5 seconds
+        setTimeout(() => {
+          formStatus.textContent = '';
+          formStatus.className = 'form-status';
+        }, 5000);
+      } else {
+        throw new Error(data.description || 'Ошибка отправки');
+      }
+    } catch (error) {
+      console.error('[v0] Form submission error:', error);
+      formStatus.textContent = '✗ Ошибка отправки. Попробуйте позже.';
+      formStatus.className = 'form-status error';
+    }
+  });
+</script>
+
+</body>
+</html>
